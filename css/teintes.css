@@ -42,3 +42,69 @@
 .gsub button,.moods button{overflow-wrap:normal;word-break:normal}.gsub button{padding-inline:3px}
 @media(max-width:374px){.gsub button{font-size:13px;letter-spacing:-.02em}.g-dire .gsub{margin-inline:-5px;gap:5px}.moods{gap:6px 0;margin-inline:-6px}.moods button{letter-spacing:-.03em;padding-inline:0}}
 .wprev{flex:none}.wprev:has(.wL){min-height:390px}.zM .fchal{gap:4px}.zM .fchal .ft{flex:none;font-size:calc(var(--T)*.76);line-height:1.12;-webkit-line-clamp:2}.zM .fchal .lanes{gap:3px}
+
+/* ——— la tête de page : chaque page porte sa teinte, en plein, une seule fois ——— */
+.tete{color-scheme:light;color:var(--ink);--mute:#3A4150;--soft:#ffffff8c;--card:#ffffff8c;--cr:var(--pt);background:var(--cr);display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin:calc(-14px - var(--st)) calc(var(--g)*-1) 0;padding:calc(14px + var(--st)) var(--g) 20px;border-radius:0 0 30px 30px}
+.home .tete{gap:12px;margin-top:calc(-10px - var(--st));padding-top:calc(10px + var(--st));padding-bottom:18px}.home{gap:18px}
+.tete h1{font-size:38px;letter-spacing:-.035em}.tete .search input{background:var(--soft)}.tete .dot{box-shadow:0 0 0 2.5px var(--cr)}
+.tete .seg{padding:4px}.tete .seg button{color:var(--ink)}.tete .seg .on{color:var(--bg)}
+.tete .people{padding-bottom:3px}.tete .people .on .pp{box-shadow:0 0 0 2.5px var(--cr),0 0 0 5px var(--ink)}.tete .people button{color:var(--mute)}.tete .people .on{color:var(--ink)}
+.people .frais{font-weight:700;color:var(--ink)}.people .frais:not(.on) .pp{box-shadow:0 0 0 2.5px var(--cr),0 0 0 5px #fff}
+.hum1{position:absolute;right:-5px;bottom:-4px;display:block;line-height:0;border-radius:10px;box-shadow:0 0 0 2.5px var(--cr);background:var(--cr)}.hum1 svg{display:block}
+.tete .inbox article{padding:10px 12px;border-radius:18px}.tete .inbox .ib:not(.ink){background:none}
+/* le nouveau se lit à côté du nom, plus sur le visage */
+.tile.new>p::before{content:none}.tile.new>p>span::after{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rouge);margin-left:7px;vertical-align:.08em}
+.soon button{border-radius:20px;min-height:66px}.soon i{width:50px;height:50px;border-radius:15px}
+
+/* profil : le visage à gauche, le nom en grand, puis « et toi ? » */
+.moi2{display:flex;align-items:center;gap:20px}.moi2>div{flex:1}.moi2 h2{font-size:clamp(38px,12vw,54px);font-weight:750;line-height:.98;letter-spacing:-.04em;overflow-wrap:anywhere;text-wrap:balance}.moi2 small,.moi2 p{display:block;color:var(--mute);font-size:16px;line-height:1.35;margin-top:7px}
+.profile .tete{gap:20px}.profile .top{margin-bottom:-12px}
+.cava{display:grid;gap:12px}.cava>b{font-weight:700;font-size:18px;letter-spacing:-.015em}.cava>div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--g)*-1);padding:3px calc(var(--g) - 6px)}.cava button{flex:none;width:72px;display:grid;justify-items:center;align-content:start;gap:7px;font-size:13px;font-weight:550;line-height:1.15;text-align:center;color:var(--mute);overflow-wrap:normal}.cava svg{transition:transform .25s var(--out);border-radius:16px}.cava button:active svg{transform:scale(.9) rotate(-5deg)}.cava .on{color:var(--ink);font-weight:700}.cava .on svg{box-shadow:0 0 0 2.5px var(--cr),0 0 0 5px var(--ink)}
+
+/* page d'un groupe : sa couleur monte jusqu'en haut */
+.gpage>header{color-scheme:light;color:var(--ink);background:var(--pt)}.gpage>header .ib{background:#ffffff8c}
+.gpage>.body{padding-top:0;margin-top:-1px}.gpage .gtete{color-scheme:light;color:var(--ink);--mute:#3A4150;background:var(--pt);margin:0 -18px 2px;padding:12px 18px 20px;border-radius:0 0 30px 30px}.gpage .gtete .emblem{background:#fff}.gpage .gfaces :is(.ava,.blob){box-shadow:0 0 0 2.5px var(--pt)}
+/* ——— un Moment ouvert : la tuile devient la tête du panneau, sans vide dessous ——— */
+.sheet:has(.mstage){--fond:var(--soft)}.sheet:has(.mstage>.tint){--fond:var(--pt)}.sheet:has(.mstage>.inv){--fond:var(--ink)}.sheet:has(.mstage>.fix){--fond:var(--c1,var(--pt))}.sheet:has(.mstage>.full){--fond:var(--bg)}
+.sheet:has(.mstage)>header{background:var(--fond);border-radius:26px 26px 0 0;padding-bottom:12px}
+.sheet:has(.mstage>:is(.tint,.fix):not(.full))>header{color:var(--ink0);--mute:#3A4150}.sheet:has(.mstage>.inv:not(.fix))>header{color:var(--bg);--mute:light-dark(#C3C9D5,#3A4150)}
+.sheet:has(.mstage>:is(.tint,.fix):not(.full))>header .ib{background:#ffffff8c}.sheet:has(.mstage>.inv:not(.fix))>header .ib{background:color-mix(in srgb,var(--bg) 16%,transparent)}.sheet:has(.mstage>.sur:not(.full))>header .ib{background:light-dark(#ffffffb3,#ffffff14)}
+.sheet:has(.mstage)>header .grab{background:color-mix(in srgb,currentColor 26%,transparent)}
+.sheet:has(.mstage)>.body{padding-top:0;gap:18px;padding-bottom:20px}
+.mstage{position:relative;width:auto;margin-inline:-18px;border-radius:0 0 26px 26px;justify-self:stretch}.mstage.sL{max-width:none;max-height:58vh;aspect-ratio:1}.mstage.sL>.full .fpic{object-position:center 40%}.mstage.sS{aspect-ratio:1.3}.mstage.sS:has(.sur){aspect-ratio:1.55}.mstage.sM{aspect-ratio:2}.mstage>.full{border-radius:0}.mstage>.full .fcap{font-size:22px;padding:60px 20px 18px}
+.mstage .mf .in{padding-inline:20px}.mstage .mf.full .in,.mstage .f-place .in{padding:0}
+.sheet .panel .lead{font-size:19px;line-height:1.38;font-weight:500;letter-spacing:-.01em}
+.who3{gap:0}.who3>div{display:grid;grid-template-columns:104px 1fr;align-items:start;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.who3>div:first-child{border-top:0}.who3 small{line-height:26px;font-size:15px}.who3 p{margin:0}
+.reagi{gap:8px}.reagi span{background:var(--soft);border-radius:14px;padding:5px 12px 5px 6px}
+/* une réaction part en pluie sur la tuile */
+.pluie{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}.pluie i{position:absolute;left:var(--x);bottom:-60px;opacity:0;animation:monte 1.15s var(--d) cubic-bezier(.16,.8,.3,1) both}
+@keyframes monte{0%{opacity:0;transform:translateY(0) rotate(0)}18%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translateY(-300px) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.pluie{display:none}}:root[data-motion=off] .pluie{display:none}
+
+/* petit signe : Tog et Evy prennent toute la tuile, et font coucou tant que ce n'est pas vu */
+:root[data-tab=memories]{--duob:#FFC4B0}
+.mf:not(.zM) .fping .duo{flex:1 1 0;min-height:0;width:calc(100% + 8cqw);height:auto;margin:-2cqh -4cqw 0}.fping b{flex:none;line-height:1.05}
+.mstage .fcard p{display:none}.zM .fping .duo{width:min(48cqw,112cqh);margin-inline:-2cqw 0}
+@media(prefers-reduced-motion:no-preference){.tile.new .duo-a,.sheet .mstage .duo-a{animation:coucouA 1.1s .5s 2 ease-in-out;transform-origin:158px 400px}.tile.new .duo-b,.sheet .mstage .duo-b{animation:coucouB 1.1s .5s 2 ease-in-out;transform-origin:358px 400px}
+.mstage .fmood .blob{animation:regarde .5s var(--out)}.home .wall>section:first-child .blk{animation:monter .5s var(--out)}.home .wall>section:first-child .blk:nth-child(2){animation-duration:.62s}.recos article{animation:monter .45s var(--out)}.recos article:nth-child(n+3){animation-duration:.6s}}
+@keyframes coucouA{50%{transform:rotate(-5deg)}}@keyframes coucouB{50%{transform:rotate(5deg)}}@keyframes regarde{from{transform:scale(.82)}}@keyframes monter{from{transform:translateY(26px)}}
+
+/* recos : de vraies images, la première en grand */
+.recos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.recos article{position:relative;display:block;padding:0;border:0;border-radius:var(--r);overflow:hidden;aspect-ratio:.8;background:var(--soft)}.recos article:first-child,.recos article:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:1.32}
+.recos .rc{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;gap:0}.recos .rc>img,.recos .rc>.noimg{position:absolute;inset:0;width:100%;height:100%;border-radius:0}.recos .im .rc::before{content:'';position:absolute;inset:34% 0 0;z-index:1;background:linear-gradient(transparent,#0B0D12b8 48%,#0B0D12e6)}
+.recos .rc>.grow{position:relative;z-index:2}.recos .im .rc{color:#fff}.recos .im .rc small{color:#ffffffe0}.recos .rc b{font-size:20px;line-height:1.08;font-weight:750;letter-spacing:-.025em;margin:3px 0 8px;text-wrap:balance}.recos article:first-child .rc b{font-size:30px}
+.recos .ric{position:absolute;left:14px;top:14px;width:auto;height:auto;background:none;color:inherit}.recos article:not(.im){background:var(--pt);color:var(--ink0)}.recos article:not(.im) small{color:#3A4150}.recos article:not(.im):nth-child(4n){background:var(--ink);color:var(--bg)}.recos article:not(.im):nth-child(4n) small{color:inherit;opacity:.8}
+.recos article>.ib{position:absolute;z-index:3;right:9px;top:9px;background:#fff;color:var(--ink0)}.recos article>.ib.on{background:var(--ink0);color:#fff}.recos .fr{white-space:normal}.recos .ava{box-shadow:0 0 0 1.5px #ffffffd9}
+@media(min-width:760px){.recos{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.recos article:last-child:nth-child(even){grid-column:auto;aspect-ratio:.8}.recos article:first-child{grid-column:span 2;aspect-ratio:auto}}
+/* derniers réglages */
+.filters{min-height:50px}.recos .im .stars svg,.recos article:not(:first-child) .stars svg{width:13px;height:13px}.recos .rc .fr{gap:4px 7px}
+.done .tx small{display:inline-block;width:100%;text-decoration:none}
+.mstage{margin-top:-1px}.mstage .zM .lanes+small{right:20px}
+/* tablette et ordinateur : les têtes deviennent des blocs arrondis */
+@media(min-width:760px){.page .tete{margin:0;padding:20px 24px 22px;border-radius:28px}.home .tete{padding:16px 22px 18px}.page{padding-top:20px}
+.gpage>header{color-scheme:inherit;background:none}.gpage>header .ib{background:var(--soft)}.gpage>.body{margin-top:0;padding-top:6px}.gpage .gtete{margin:0;padding:20px 22px;border-radius:28px}
+.sheet{border-radius:26px}.sheet>footer{padding-bottom:16px}.cava>div{margin-inline:-6px;padding-inline:0;gap:2px}.cava button{flex:1 1 0;width:auto}}
+@media(min-width:1000px){.aside{padding-left:14px}}
+/* un dessin garde ses couleurs : la légende est une étiquette, sans voile noir */
+.f-draw.f-draw.f-draw .fcap{inset:auto auto clamp(8px,4.5cqmin,16px) clamp(8px,4.5cqmin,16px);max-width:calc(100% - 2*clamp(8px,4.5cqmin,16px));padding:.45em .75em;min-height:0;border-radius:12px;color:#10131A;background:#fff}
+.mstage.sL:has(.f-draw),.mstage.sL:has(.fpic){border-radius:0 0 26px 26px;overflow:hidden}

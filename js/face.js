@@ -36,7 +36,7 @@ const F = {
   note: ({ m, sz }) => { const t = m.d.text || L('Écris quelque chose de doux', 'Write something kind'); return html`<div className=${'fnote n-' + (m.d.style || 'gros')}><${Fit} size=${fit(t, sz)} t=${t}/></div>`; },
   /* La tuile devient le visage : les yeux et la bouche en grand, puis le mot, puis l'énergie. */
   mood: ({ m, sz }) => { const x = mood(m.d.mood), w = L(x[3], x[4]), e = +m.d.energy || 0; return html`<div className="fmood"><${Blob} color="#FFC4B0" face=${x[1]} size="100%"/><div className="bt"><b style=${{ fontSize: `${clamp((sz === 'M' ? 110 : 148) / w.length, 10, 16)}cqh` }}>${w}</b>${m.d.text ? html`<p>${m.d.text}</p>` : ''}${e ? html`<span className="nrj" role="img" aria-label=${L('Énergie', 'Energy') + ' ' + e + '/5'}>${[1, 2, 3, 4, 5].map(i => html`<i key=${i} className=${i <= e ? 'on' : ''}></i>`)}</span>` : ''}</div></div>`; },
-  ping: ({ m }) => { const p = ping(m.d.p); return html`<div className="fping"><${Duo} mood=${p[1]} size="100%" a="#FFFFFF"/><b>${m.d.text || L(p[2], p[3])}</b></div>`; },
+  ping: ({ m }) => { const p = ping(m.d.p); return html`<div className="fping"><${Duo} mood=${p[1]} size="100%" a="#FFFFFF" b="var(--duob,#BFE0F5)"/><b>${m.d.text || L(p[2], p[3])}</b></div>`; },
   event: ({ m, sz }) => {
     const yes = Object.keys(m.act.rsvp || {}).filter(i => m.act.rsvp[i] === 'yes'), at = m.d.at || Date.now(), title = m.d.title || L('Titre de la sortie', 'Plan title'), sub = `${fmtTime(at)}${m.d.where ? ` · ${m.d.where}` : ''}`;
     const who = sz !== 'S' ? html`<div className="fr">${yes.length ? html`<${Faces} g=${m.g} ids=${yes}/>` : ''}<span>${yes.length ? L(`${yes.length} ${yes.length > 1 ? 'viennent' : 'vient'}`, `${yes.length} going`) : cap(untilText(at))}</span></div>` : '';

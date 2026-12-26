@@ -37,9 +37,9 @@ export const tName = k => TYPES[k] ? L(...TYPES[k].n) : '';
 export const BGS = ['#BFE0F5', '#FFE3A0', '#FFC4B0', '#BDE8D0', '#CBD0FF', '#FFD0A8', '#F6C9DC', '#D6E8A8', '#F4F5F7', '#FFB3A7'];
 
 export const MOODS = [ // clé, visage, couleur, fr, en
-  ['heureux', 'heureux', '#FFE3A0', 'Heureux', 'Happy'], ['motive', 'excite', '#FFD0A8', 'Motivé', 'Fired up'], ['fatigue', 'dort', '#CBD0FF', 'Fatigué', 'Tired'], ['stresse', 'stresse', '#FFB3A7', 'Stressé', 'Stressed'],
-  ['triste', 'triste', '#BFE0F5', 'Triste', 'Sad'], ['excite', 'fete', '#FFE3A0', 'Excité', 'Excited'], ['amoureux', 'amoureux', '#FFC4B0', 'Amoureux', 'In love'], ['detendu', 'detendu', '#BDE8D0', 'Détendu', 'Chilled'],
-  ['concentre', 'concentre', '#CBD0FF', 'Concentré', 'Focused'], ['sortir', 'sortir', '#F6C9DC', 'Envie de sortir', 'Want to go out'],
+  ['heureux', 'heureux', '#FFE3A0', 'Tout va bien', 'All good'], ['motive', 'excite', '#FFD0A8', 'À bloc', 'Fired up'], ['fatigue', 'dort', '#CBD0FF', 'À plat', 'Tired'], ['stresse', 'stresse', '#FFB3A7', 'Sous pression', 'Stressed'],
+  ['triste', 'triste', '#BFE0F5', 'Triste', 'Sad'], ['excite', 'fete', '#FFE3A0', 'Trop hâte', 'Can’t wait'], ['amoureux', 'amoureux', '#FFC4B0', 'Plein d’amour', 'In love'], ['detendu', 'detendu', '#BDE8D0', 'Au calme', 'Chilled'],
+  ['concentre', 'concentre', '#CBD0FF', 'À fond', 'Focused'], ['sortir', 'sortir', '#F6C9DC', 'Envie de sortir', 'Want to go out'],
 ];
 export const mood = k => MOODS.find(m => m[0] === k) || MOODS[0];
 export const PINGS = [ // clé, duo, fr, en

@@ -2,7 +2,7 @@
 
 26/12/2026, version 1.0.0. Essais dans un vrai Chrome sur ordinateur, à la taille d'un téléphone (390 × 844), avec `node tools/essais.mjs <scénario>`. Chaque « téléphone » a son propre rangement.
 
-## Rejoués sur le nouveau design, le 26/12 vers 21 h 45
+## Rejoués sur le design actuel, le 26/12 entre 22 h 04 et 22 h 22
 
 | Scénario | Réussies | Ce qu'il couvre |
 | --- | --- | --- |
@@ -14,13 +14,21 @@
 | `plein` | 4 | rangement plein : annoncé, puis rattrapé |
 | `groupes` | 14 | rôles, épingle refusée, transfert, quitter, supprimer pour tous |
 | `trois` | 12 | invitation par lien, historique ou non, image, vote, retrait, changement de clé, par un relais local |
-| `trois public` | 12 | la même chose, par les vrais relais publics gratuits |
+| `invitations` | 10 | liens d'invitation |
+| `pirate` | 9 | messages falsifiés refusés |
+| `historique` | 8 | partage de l'historique |
+| `absents` | 5 | appareils absents, puis de retour |
+| `moderation` | 22 | bloquer, signaler, retirer |
+| `temps` | 16 | échéances, envois programmés |
+| `images` | 4 | images effacées à l'échéance |
+| `votes` | 16 | votes et recos |
+| `fichiers` | 6 | fichiers reçus et exportés |
+| `onglets` | 9 | plusieurs onglets ouverts |
+| `trois public` | 12 | la même invitation, par les vrais relais publics gratuits |
 
-**122 vérifications réussies, aucune ratée** au dernier passage de chacun. Au premier passage, `creation` avait échoué parce que l'essai cherchait un ancien nom de classe ; l'essai a été corrigé.
+**227 vérifications réussies, aucune ratée** au dernier passage de chacune. Quatre avaient échoué avant, toutes à cause de l'essai lui-même : deux touchaient « Envoyer plus tard » au lieu d'« Envoyer », une cherchait l'ancien nom d'une humeur, une comptait deux recos alors que la démonstration en a cinq.
 
-## Passés avant la refonte visuelle, à rejouer
-
-`invitations` (10), `pirate` (9), `historique` (8), `absents` (5), `moderation` (22), `temps` (16), `images` (4), `votes` (16), `fichiers` (6), `onglets` (9) : tous réussis à ce moment-là.
+Après la plupart de ces passages, la mise en page, les légendes et les photos de démonstration ont encore été retouchées. `creation`, `reponses`, `votes` et `injection` ont été rejoués après ces retouches.
 
 ## Pas vérifié
 

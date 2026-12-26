@@ -21,6 +21,7 @@ export const COLORS = ['#FFC4B0', '#BFE0F5', '#BDE8D0', '#FFE3A0', '#CBD0FF', '#
 const E = (x, y, r = 6) => html`<circle cx=${x} cy=${y} r=${r}/>`;
 const S = (d, w = 6) => html`<path d=${d} fill="none" stroke="currentColor" stroke-width=${w} stroke-linecap="round" stroke-linejoin="round"/>`;
 const heart = (x, y, s = 1) => html`<path transform=${`translate(${x} ${y}) scale(${s})`} d="M0 9C-11 2-11-8-5-8C-2-8 0-6 0-3C0-6 2-8 5-8C11-8 11 2 0 9Z"/>`;
+const star = (x, y) => { let d = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 5.6 : 11.5; d += (i ? 'L' : 'M') + (x + r * Math.cos(a)).toFixed(1) + ' ' + (y + r * Math.sin(a)).toFixed(1); } return html`<path d=${d + 'Z'} strokeWidth="2.5" strokeLinejoin="round" stroke="currentColor"/>`; };
 const FACES = {
   heureux: () => html`${E(35, 44)}${E(65, 44)}${S('M35 61Q50 76 65 61')}`,
   surpris: () => html`${E(34, 42, 7)}${E(66, 42, 7)}<ellipse cx="50" cy="66" rx="7" ry="9"/>`,
@@ -28,7 +29,7 @@ const FACES = {
   triste: () => html`${E(35, 46)}${E(65, 46)}${S('M38 70Q50 59 62 70')}<path d="M72 54C76 60 77 63 74 65.500S68 64 69 60Z" opacity=".55"/>`,
   amoureux: () => html`${heart(34, 44)}${heart(66, 44)}${S('M37 63Q50 75 63 63')}`,
   dort: () => html`${S('M27 46Q34 53 41 46')}${S('M59 46Q66 53 73 46')}<ellipse cx="50" cy="66" rx="5" ry="4"/>`,
-  fete: () => html`${S('M28 40L39 46L28 51')}${S('M72 40L61 46L72 51')}<path d="M34 59H66C65 72 59 78 50 78S35 72 34 59Z"/>`,
+  fete: () => html`${star(33, 42)}${star(67, 42)}<path d="M34 59H66C65 72 59 78 50 78S35 72 34 59Z"/>`,
   attend: () => html`${E(41, 44)}${E(71, 44)}${S('M46 66H60')}`,
   concentre: () => html`${E(36, 47)}${E(64, 47)}${S('M27 36L42 39', 5)}${S('M73 36L58 39', 5)}${S('M42 66H58')}`,
   stresse: () => html`${E(35, 43)}${E(65, 43)}${S('M33 66L40 61L47 67L54 61L61 67L67 62', 5)}`,

@@ -13,7 +13,7 @@ const at = (d, h, m = 0) => { const x = new Date(Date.now() + d * DAY); x.setHou
 export async function seedDemo() {
   const N = Date.now(), ops = [], img = {}, G = { nous: uid('g'), bande: uid('g'), fam: uid('g'), lis: uid('g') };
   for (const k of Object.keys(P)) { const b = await faceBlob(k); AV[k] = b ? await putMedia(b) : ''; }
-  for (const k of ['mer', 'ramen', 'chat', 'montagne', 'concert', 'cafe', 'lisbonne', 'gateau', 'velo', 'train', 'coeur']) img[k] = await putMedia(await sceneBlob(k));
+  for (const k of ['mer', 'ramen', 'chat', 'montagne', 'concert', 'cafe', 'lisbonne', 'gateau', 'velo', 'train', 'coeur', 'bar', 'terrasse', 'salon']) img[k] = await putMedia(await sceneBlob(k));
   const my = { id: S.me.id, name: S.me.name, user: S.me.user, bio: S.me.bio, ava: S.me.ava };
   const group = (id, p, l) => { ops.push(asOp(S.me.id, N - 70 * DAY, id, 'g.new', { demo: true, pinAll: true, ...p, me: my })); l.forEach((k, i) => ops.push(asOp(S.me.id, N - 70 * DAY + (i + 1) * MIN, id, 'g.add', { m: cardOf(k), hist: true }))); };
   group(G.nous, { kind: 'duo', name: L('Nous deux', 'Us two'), color: '#FFC4B0', emoji: 'ping', shape: 'evy' }, ['lea']);
@@ -32,9 +32,15 @@ export async function seedDemo() {
   m('bande', 'lea', 140, 'event', { title: L('Pique-nique au parc', 'Picnic in the park'), at: at(3, 12, 30), where: L('Pelouse du kiosque', 'Lawn by the bandstand'), desc: L('Chacun apporte un truc, je prends les verres.', 'Everyone brings something, I’ll do glasses.') }, { act: [['lea', { a: 'rsvp', v: 'yes' }], ['noah', { a: 'rsvp', v: 'yes' }], ['sam', { a: 'rsvp', v: 'yes' }], ['ines', { a: 'rsvp', v: 'maybe' }]] });
   m('lis', 'ines', 170, 'countdown', { title: L('Décollage pour Lisbonne', 'Take-off to Lisbon'), at: at(18, 7, 40) }, { pin: true, re: { noah: 'envie' } });
   m('fam', 'papa', 200, 'stat', { n: 18, unit: L('tomates', 'tomatoes'), title: L('Récolte du matin', 'This morning’s harvest'), delta: 6 }, { re: { maman: 'wow' } });
-  const day = m('bande', 'noah', 230, 'mosaic', {}, { act: [['noah', { a: 'pic', img: img.velo }], ['lea', { a: 'pic', img: img.cafe }], ['ines', { a: 'pic', img: img.train }], ['sam', { a: 'pic', img: img.ramen }]], re: { lea: 'love' } });
+  m('lis', 'ines', 215, 'mood', { mood: 'excite', energy: 5, text: L('Plus que 18 dodos', '18 sleeps to go') });
+  m('fam', 'papa', 222, 'mood', { mood: 'fatigue', energy: 1, text: L('Le jardin a gagné', 'The garden won') }, { re: { maman: 'rire' } });
+  const day = m('bande', 'noah', 230, 'mosaic', {}, { act: [['noah', { a: 'pic', img: img.velo }], ['lea', { a: 'pic', img: img.lisbonne }], ['ines', { a: 'pic', img: img.train }], ['sam', { a: 'pic', img: img.ramen }]], re: { lea: 'love' } });
   m('fam', 'jules', j + 20, 'photo', { imgs: [img.chat] }, { cap: L('Il a pris ma place', 'He took my spot'), re: { maman: 'rire', papa: 'rire' } });
   m('bande', 'lea', j + 90, 'reco', { cat: 'resto', title: 'Kodawa', text: L('Le bouillon. Je n’ai pas d’autre mot.', 'The broth. That’s all I can say.'), note: 5, addr: L('Rue des Lilas, Lyon', 'Rue des Lilas, Lyon'), img: img.ramen }, { act: [['noah', { a: 'st', s: ['done', 'liked'], note: 4 }], ['ines', { a: 'st', s: ['todo'] }]] });
+  m('bande', 'sam', 4 * j + 50, 'reco', { cat: 'bar', title: L('Le Zinc vert', 'Le Zinc vert'), text: L('Demandez la table du fond, sous les plantes.', 'Ask for the back table, under the plants.'), note: 4, addr: 'Quai Nord, Lyon', img: img.concert });
+  m('nous', 'lea', 7 * j, 'reco', { cat: 'resto', title: L('Café Lunette', 'Café Lunette'), text: L('Un chocolat, un livre, et plus personne.', 'A hot chocolate, a book, and nobody else.'), note: 5, addr: 'Place Ronde, Lyon', img: img.gateau });
+  m('fam', 'maman', 8 * j, 'reco', { cat: 'livre', title: L('Les étés longs', 'The Long Summers'), text: L('Lu en deux soirs.', 'Read in two evenings.'), note: 5 });
+  m('bande', 'ines', 11 * j, 'photo', { imgs: [img.terrasse] }, { cap: L('Dernier soir sur le toit', 'Last night on the roof'), re: { noah: 'love' } });
   m('nous', 'me', j + 130, 'mood', { mood: 'detendu', energy: 2 }, { re: { lea: 'love' } });
   m('bande', 'sam', j + 200, 'music', { title: L('Rouler de nuit', 'Night drive'), artist: 'Les Phares', text: L('En boucle depuis lundi.', 'On repeat since Monday.') }, { re: { noah: 'fete' } });
   m('lis', 'noah', j + 260, 'place', { name: L('Miradouro da Graça', 'Miradouro da Graça'), addr: 'Largo da Graça, Lisboa', text: L('Y être avant le coucher du soleil.', 'Get there before sunset.') });
@@ -42,16 +48,16 @@ export async function seedDemo() {
   m('fam', 'maman', 2 * j + 40, 'list', { title: L('Courses du dimanche', 'Sunday shopping') }, { act: [['maman', { a: 'item', i: 'liste1', text: L('Pain de campagne', 'Country loaf') }], ['maman', { a: 'item', i: 'liste2', text: L('Citrons', 'Lemons') }], ['papa', { a: 'item', i: 'liste3', text: L('Du bon beurre', 'Good butter') }], ['jules', { a: 'item', i: 'liste4', text: L('Glace vanille', 'Vanilla ice cream') }], ['papa', { a: 'chk', i: 'liste1', on: true }], ['maman', { a: 'chk', i: 'liste2', on: true }]] });
   m('bande', 'noah', 2 * j + 120, 'challenge', { title: L('30 km à vélo cette semaine', '30 km by bike this week'), target: 30, unit: 'km', start: N - 4 * DAY, end: at(3, 23) }, { act: [['noah', { a: 'prog', n: 24 }], ['lea', { a: 'prog', n: 17 }], ['me', { a: 'prog', n: 11 }]] });
   m('nous', 'lea', 2 * j + 200, 'capsule', { text: L('Un an tout pile. Regarde dans le tiroir du haut.', 'One year exactly. Look in the top drawer.'), hint: L('Pour nos un an', 'For our first year'), open: at(9, 20) });
-  m('lis', 'me', 3 * j, 'photo', { imgs: [img.lisbonne] }, { cap: L('Le 28, on le prend tous les jours', 'We’re riding the 28 every day'), re: { ines: 'love', noah: 'envie' } });
+  m('lis', 'me', 3 * j, 'photo', { imgs: [img.cafe] }, { cap: L('On dort là la veille du vol', 'We sleep here before the flight'), re: { ines: 'love', noah: 'envie' } });
   m('bande', 'lea', 3 * j + 90, 'goal', { title: L('Dix livres à nous cinq', 'Ten books between us five'), target: 10, unit: L('livres', 'books') }, { act: [['lea', { a: 'add', n: 3 }], ['ines', { a: 'add', n: 2 }], ['me', { a: 'add', n: 1 }], ['noah', { a: 'add', n: 1 }]] });
   m('fam', 'papa', 3 * j + 200, 'link', { url: 'https://fr.wikipedia.org/wiki/Tomate', title: L('Pourquoi la tomate est un fruit', 'Why a tomato is a fruit'), src: 'wikipedia.org', text: L('J’avais raison depuis 1998.', 'I’ve been right since 1998.') }, { re: { jules: 'rire' } });
   m('bande', 'sam', 4 * j, 'meme', { img: img.chat, top: L('Quand quelqu’un dit', 'When someone says'), bot: L('« on part à l’heure »', '“we’re leaving on time”') }, { re: { lea: 'rire', ines: 'rire', noah: 'rire' } });
-  m('bande', 'ines', 6 * j, 'photo', { imgs: [img.montagne, img.train] }, { cap: L('Deux jours là-haut', 'Two days up there') });
-  m('bande', 'lea', 9 * j, 'photo', { imgs: [img.concert] }, { cap: L('Premier rang', 'Front row'), re: { sam: 'fete' } });
-  m('fam', 'maman', 12 * j, 'photo', { imgs: [img.gateau] }, { cap: L('Les 60 ans de papa', 'Dad’s 60th'), re: { jules: 'love', papa: 'love' } });
+  m('bande', 'ines', 6 * j, 'photo', { imgs: [img.montagne] }, { cap: L('Le toit, enfin au soleil', 'The roof, sunny at last') });
+  m('bande', 'lea', 9 * j, 'photo', { imgs: [img.bar] }, { cap: L('Première tournée', 'First round'), re: { sam: 'fete' } });
+  m('fam', 'maman', 12 * j, 'photo', { imgs: [img.gateau] }, { cap: L('Papa a fini sa bibliothèque', 'Dad finished his library'), re: { jules: 'love', papa: 'love' } });
   m('bande', 'noah', 15 * j, 'reco', { cat: 'film', title: L('Un film sous la pluie', 'A film in the rain'), text: L('Ne lisez rien dessus avant.', 'Read nothing about it first.'), note: 4 });
   m('bande', 'sam', 21 * j, 'poll', { q: L('On part quel week-end ?', 'Which weekend?'), opts: [{ id: d1, at: N - 10 * DAY }, { id: d2, at: N - 7 * DAY }], multi: true, until: N - 14 * DAY }, { act: [['lea', { a: 'vote', v: [d1] }], ['me', { a: 'vote', v: [d1, d2] }]] });
-  m('nous', 'me', 33 * j, 'photo', { imgs: [img.cafe] }, { cap: L('Notre table', 'Our table'), re: { lea: 'love' } });
+  m('nous', 'me', 33 * j, 'photo', { imgs: [img.salon] }, { cap: L('Notre coin préféré', 'Our favourite corner'), re: { lea: 'love' } });
   window.togevySeeding = true; addOps(ops, true); window.togevySeeding = false;
   const old = [...ops].filter(o => o.k === 'm.new' && N - o.t > 20 * HOUR).map(o => o.id);
   setLocal(l => { l.demo = true; old.forEach(i => l.read[i] = 1); l.notifs = l.notifs.map(n => { const m = findMoment(n.m); return m ? { ...n, at: m.at } : n; }).sort((a, b) => b.at - a.at).slice(0, 6).map((n, i) => ({ ...n, seen: i > 2 })); });
