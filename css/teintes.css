@@ -1,0 +1,43 @@
+/* Togevy — la règle des couleurs. Chargée en dernier.
+   Le menu du « + » a toutes ses couleurs. Partout ailleurs : du neutre, l'encre inversée, et UNE teinte par page (--pt).
+   Accueil pêche, Groupes menthe, Souvenirs ciel, Profil pervenche ; un groupe prend sa couleur ; créer un Moment prend celle du geste. */
+:root{--pt:#FFC4B0;--main:var(--ink);--onmain:var(--bg);--well:light-dark(#E6E9F0,#2A313E)}
+:root[data-tab=groups]{--pt:#BDE8D0}:root[data-tab=memories]{--pt:#BFE0F5}:root[data-tab=me]{--pt:#CBD0FF}
+.onb,.flash{--main:var(--tog);--onmain:var(--ink0)}
+[aria-checked=true]>.switch{background:var(--ink)}[aria-checked=true]>.switch::after{background:var(--bg)}
+/* neutre : le contenu en encre, un seul repère dans la teinte de la page */
+.mf.sur{background:var(--card);color:var(--ink);--limb:var(--ink)}
+.sur :is(.leaf,.sq){background:var(--pt);color:var(--ink0)}
+.sur .opt{background:var(--well);color:var(--ink)}.sur .opt>i{background:light-dark(color-mix(in srgb,var(--pt) 62%,var(--well)),#465064)}.sur .opt.on>i{background:light-dark(var(--pt),#56627A)}.mf.sur .opt.on{box-shadow:inset 0 0 0 2.5px var(--ink)}
+.sur .prog{background:var(--well)}.sur .prog i{background:light-dark(var(--ink),var(--pt))}
+.sur .flist li i{background:var(--well)}.sur .flist .done i{background:var(--pt);color:var(--ink0)}
+.sur .lanes div{background:var(--well)}.sur .lanes i{background:var(--pt)}
+.sur .bub{background:var(--well);color:var(--ink)}
+.sur .fplace g{stroke:var(--well)}.sur .fplace path[fill="#fff"]{fill:var(--well)}.sur .fplace path[fill="#10131A"]{fill:var(--pt)}.sur .fplace circle{fill:var(--ink0)}
+.sur .disc rect,.sur .disc circle[r="15"]{fill:var(--pt)}.sur .disc circle[r="46"]{fill:light-dark(#10131A,#39414F)}
+.sur .fcaps rect{fill:light-dark(#10131A,#39414F)}.sur .fcaps path[fill="#fff"]{fill:var(--pt)}
+.sur .pors{--ring:var(--card)}
+/* encre inversée : grands mots et chiffres */
+.mf.inv{background:var(--ink);color:var(--bg);--limb:var(--bg)}
+.inv .prog{background:color-mix(in srgb,var(--bg) 24%,transparent)}.inv .prog i{background:var(--pt)}
+.inv .dial rect{fill:color-mix(in srgb,var(--bg) 24%,transparent)}.inv .dial rect[fill=currentColor]{fill:light-dark(var(--pt),var(--bg))}
+.inv .fstat em{background:var(--pt);color:var(--ink0)}
+.mf.tint{background:var(--pt)}
+.fmos .w{background:var(--well);color:var(--ink)}.wid.wall .sur{background:light-dark(#fff,#1E232D)}
+.sheet .mf.sur{background:var(--soft)}
+/* les repères de couleur des listes deviennent neutres */
+.emblem{background:var(--well);color:var(--ink)}:is(.gpage .gtete,.gprev,.ticket) .emblem{background:var(--pt);color:var(--ink0)}.gc.photo .emblem{background:#fff;color:var(--ink0)}
+.soon i,.sw2,.ml h3 i{background:var(--well);color:var(--ink)}.soon button:first-child i{background:var(--pt);color:var(--ink0)}
+.gc:not(.photo){background:var(--card);color:var(--ink)}.gc:not(.photo) .gc-h em{background:var(--pt);color:var(--ink0)}.gc:not(.photo) .demo{background:var(--well)}
+.tico{background:var(--pt)}.genres .tico{background:var(--well);color:var(--ink)}
+.signes .on{background:var(--pt)}.pingrep i,.done .ck{background:var(--pt)}
+.polls .opt>i{background:light-dark(color-mix(in srgb,var(--pt) 75%,#fff),#465064)}.pbar2 i{background:light-dark(var(--ink),var(--pt))}
+.t-encre:not(.plein) .cnt{background:var(--pt)}
+/* le menu du « + » */
+.gsub button{color:var(--ink0)}.gsub button:active{filter:brightness(1.06)}@media(hover:hover){.gsub button:hover{filter:brightness(1.05)}}
+/* finitions vues sur les captures : rien ne se chevauche, aucun mot coupé à 360 px */
+.zM .fchal .ft{padding-right:7.6em}
+.fplace svg{overflow:hidden}.zM .fplace,.zL .fplace{overflow:hidden}
+.hasre .zS .fmood .bt p{padding-right:var(--rw)}.hasre .zS .fmood .bt{padding-right:0}
+.gsub button,.moods button{overflow-wrap:normal;word-break:normal}.gsub button{padding-inline:3px}
+@media(max-width:374px){.gsub button{font-size:13px;letter-spacing:-.02em}.g-dire .gsub{margin-inline:-5px;gap:5px}.moods{gap:6px 0;margin-inline:-6px}.moods button{letter-spacing:-.03em;padding-inline:0}}

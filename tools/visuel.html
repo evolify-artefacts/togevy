@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Togevy : gabarit des visuels</title>
+<style>@font-face{font-family:Figtree;src:url(../fonts/figtree.woff2) format('woff2');font-weight:300 900}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}body{font-family:Figtree;background:var(--b);color:var(--k);--u:1vw}
+h1{font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}p{font-weight:550;letter-spacing:-.01em;line-height:1.25;text-wrap:balance}
+.tel{background:#0B0D12;border-radius:14% / 6.6%;padding:2.4%;flex:none}.tel img{display:block;width:100%;border-radius:12.4% / 5.8%}
+.noir .tel{background:#272D39}svg{display:block;height:auto}
+.haut{height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8.5vw 7vw 0}.haut h1{font-size:12.4vw}.haut p{font-size:4.6vw;margin-top:2.6vw}.haut .tel{width:77vw;margin-top:6vw}
+.haut .duo{width:64vw;margin-bottom:3vw}.histoire{padding-top:15vw}
+.large{height:100%;display:flex;align-items:center;gap:4vw;padding:0 6vw}.large .t{flex:1}.large h1{font-size:7vw}.large p{font-size:2.35vw;margin-top:1.6vw}.large .duo{width:19vw;margin:0 0 2vw -1vw}.large .tels{display:flex;gap:2vw;align-self:flex-start}.large .tel{width:21vw;margin-top:5vw}.large .tel+.tel{margin-top:12vw}
+.carre{height:100%;display:flex;gap:5vw;padding:8vw 0 0 7vw}.carre .t{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:8vw}.carre h1{font-size:9.4vw}.carre p{font-size:3.3vw;margin-top:2vw}.carre .duo{width:38vw;margin-left:-3vw}.carre .tel{width:43vw;margin-right:-3vw}
+.icone{height:100%;display:grid;place-content:center;justify-items:center;gap:5vw}.icone .duo{width:78vw}.icone h1{font-size:15vw}
+.brut img{display:block;width:100vw}</style><div id="x"></div>
+<script src="../vendor/react.production.min.js"></script><script src="../vendor/react-dom.production.min.js"></script><script src="../vendor/htm.umd.js"></script>
+<script type="module">import { duoSVG } from '../js/art.js';
+const esc = s => String(s || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+window.rendre = async o => {
+  const noir = o.fond === '#0B0D12', B = document.body, tel = f => `<div class="tel"><img src="${f}"></div>`;
+  B.style.cssText = `--b:${o.fond};--k:${noir ? '#F3F5F8' : '#10131A'};--limb:${noir ? '#F3F5F8' : '#10131A'}`; B.className = noir ? 'noir' : '';
+  const duo = o.duo ? `<div class="duo"><svg viewBox="16 56 480 380" aria-hidden="true">${duoSVG(o.duo)}</svg></div>` : '', t = `<h1>${esc(o.titre)}</h1>${o.sous ? `<p>${esc(o.sous)}</p>` : ''}`, x = document.getElementById('x'); x.style.height = '100%';
+  x.innerHTML = o.type === 'brut' ? `<div class="brut"><img src="${o.ecrans[0]}"></div>` : o.type === 'icone' ? `<div class="icone">${duo}<h1>togevy</h1></div>` : o.type === 'large' ? `<div class="large"><div class="t">${duo}${t}</div><div class="tels">${o.ecrans.map(tel).join('')}</div></div>` : o.type === 'carre' ? `<div class="carre"><div class="t"><div>${t}</div>${duo}</div>${tel(o.ecrans[0])}</div>` : `<div class="haut ${o.type}">${duo}${t}${tel(o.ecrans[0])}</div>`;
+  await document.fonts.ready; await Promise.all([...x.querySelectorAll('img')].map(i => i.decode())); return true;
+};</script></html>

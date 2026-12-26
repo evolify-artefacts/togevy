@@ -1,0 +1,73 @@
+/* Togevy — créer un Moment, éditeur, groupes. Les jetons sont dans app.css. */
+
+/* ——— le bouton « + » : cinq gestes, chacun à la taille de son usage ——— */
+.gestes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.brouillons{grid-column:1/-1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}
+.brouillons button{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;max-width:270px;padding:0 14px;border-radius:14px;background:var(--soft);font-size:14px}.brouillons button:only-child{flex:1;max-width:none}
+.brouillons span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.geste{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--c);color:var(--ink0);border-radius:var(--r);padding:14px;--limb:var(--ink0);transition:transform .2s var(--out)}
+.geste:has(.gmain:active){transform:scale(.985)}
+.gmain{flex:1;display:flex;flex-direction:column;align-items:flex-start}.gmain::after{content:'';position:absolute;inset:0;border-radius:inherit}.gmain:focus-visible{outline:0}.gmain:focus-visible::after{outline:3px solid var(--blue);outline-offset:3px;border-radius:var(--r)}
+.gmain b{font-weight:750;font-size:21px;line-height:1.1;letter-spacing:-.02em}.gmain small{font-size:14px;line-height:1.25;margin-top:4px}.gico{order:-1;margin-bottom:8px;display:block;height:22px}
+.gsub{position:relative;z-index:1;display:flex;gap:6px}.gsub button{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:4px 6px;border-radius:14px;background:#ffffff8c;font-size:13px;font-weight:600;line-height:1.1;transition:background .2s}.gsub button:active{background:#fff}
+@media(hover:hover){.gsub button:hover{background:#ffffffc9}}
+.obtu{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--ink0);color:#fff;box-shadow:0 0 0 5px #ffffff8c}
+.g-montrer{grid-column:1/-1;min-height:186px}.g-montrer .gmain b{font-size:30px}.g-montrer .gmain small{font-size:15px;margin-top:6px}.g-montrer .obtu{position:absolute;right:20px;top:20px}
+.g-dire .gsub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.g-attention .gmain{justify-content:flex-end}.g-attention .duo{order:-1;align-self:center;margin-block:auto;width:100%;max-width:150px;height:auto}
+.g-capter{grid-column:1/-1}.g-capter .gico{position:absolute;right:16px;top:16px}
+.g-reco{grid-column:1/-1;flex-direction:row;align-items:center}.g-reco small{display:none}.g-reco .gico{margin-bottom:6px}.g-reco .gsub button{padding-inline:10px}
+
+/* ——— écran de création ——— */
+.tico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--c);color:var(--ink0)}
+.sheet:not(.flood) .stage.sL{width:min(290px,80%)}.stage.petit.sS{width:172px}
+.stage{transition:none}.btn.dim{opacity:1;background:var(--soft);color:var(--mute)}
+.btn.plus{justify-content:flex-start;padding:0 16px;font-size:15px;color:var(--ink)}.options{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);background:var(--card);border-radius:var(--r);padding:16px}.options .seg{background:var(--bg)}
+.to{gap:8px}.gchip .emblem{margin-left:0}.gchip.on{padding-right:12px}
+.bigstart{display:grid;place-content:center;justify-items:center;gap:16px;min-height:228px;background:var(--card);color:var(--ink);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line)}.bigstart b{font-weight:720;font-size:21px;letter-spacing:-.02em}
+.slot,.slot.add{border-radius:14px}.slot.add{background:var(--soft);color:var(--ink)}.slot .ib{width:44px;height:44px;top:0;right:0;background:none;color:#fff}.slot .ib .ico{background:var(--ink0);border-radius:50%;padding:5px;width:26px;height:26px}.hasimg>img,.hasimg>.noimg{border-radius:14px}
+.nuancier .colors{display:grid;grid-template-columns:repeat(6,44px);justify-content:space-between;gap:8px 0}.nuancier .colors button{width:44px;height:44px;border-radius:14px;background-clip:padding-box;box-shadow:inset 0 0 0 1px light-dark(#10131a24,#ffffff3d)}.nuancier .colors .on{border-radius:14px;box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}
+/* petits signes : Tog et Evy dans chaque pose */
+.signes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.signes button{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:7px;min-height:124px;padding:12px 6px 10px;border-radius:var(--r);background:var(--card);font-size:14px;font-weight:600;line-height:1.15;text-align:center;transition:background .2s}.signes span{min-height:2.3em;display:grid;place-items:center;text-wrap:balance}
+.signes button:first-child{grid-column:1/-1;grid-template:auto/auto auto;justify-content:center;gap:18px;font-size:18px;min-height:112px}.signes button:first-child span{min-height:0}
+.signes .on{background:#FFC4B0;color:var(--ink0);--limb:var(--ink0);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.signes .on .duo-a rect{stroke:#fff;stroke-width:9}
+/* humeurs */
+.moods{gap:6px}.moods button{gap:6px;align-content:start;padding:8px 2px;border-radius:14px;min-height:98px;font-weight:600}.moods span,.moods .on span{padding:0;background:none;color:inherit}.moods .on{background:var(--soft);box-shadow:inset 0 0 0 2px var(--ink)}.moods .on svg{transform:none}
+.sheet input[type=range]{accent-color:var(--ink)}
+
+/* ——— photo et dessin ——— */
+.drop{display:grid;gap:10px;padding-bottom:8px}.bigpick{display:flex;align-items:center;gap:18px;min-height:76px;padding:0 24px;border-radius:var(--r);background:var(--soft);color:var(--ink);font-size:17px}.bigpick b{font-weight:700}.bigpick.a{flex-direction:column;justify-content:center;gap:18px;min-height:196px;background:var(--montrer);color:var(--ink0);font-size:21px;letter-spacing:-.02em}.bigpick.b{justify-content:center;gap:12px}
+.drop.on{outline:3px dashed var(--ink);outline-offset:5px;border-radius:var(--r)}
+.cropper,.crop.load{border-radius:var(--r)}
+.paper{border-radius:var(--r);box-shadow:0 0 0 1px var(--line)}
+.outils{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:var(--soft);border-radius:18px;padding:4px}.outils button{display:grid;justify-items:center;align-content:center;gap:3px;min-height:54px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.1}.outils .on{background:var(--ink);color:var(--bg)}
+.stks{gap:6px}.stks button{border-radius:14px;background:var(--soft)}.stks .on{background:var(--soft);box-shadow:inset 0 0 0 3px var(--ink)}
+
+/* ——— la liste des groupes ——— */
+.gcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gc{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:178px;padding:14px;border-radius:var(--r);background:var(--c);color:var(--ink0);transition:transform .25s var(--out)}.gc:active{transform:scale(.98)}
+.gc:first-child,.gc:last-child:nth-child(even){grid-column:1/-1}.gc:first-child{min-height:228px}
+.gc>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}.gc.photo{color:#fff}.gc.photo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b0d1233 0 30%,#0b0d12d9)}
+.gc-h{display:flex;justify-content:space-between;align-items:flex-start}.gc-h em{font:700 14px/28px var(--body);min-width:28px;padding:0 9px;border-radius:14px;text-align:center;background:var(--ink0);color:#fff}.gc.photo .gc-h em{background:#fff;color:var(--ink0)}.gc-h i{font-style:normal}
+.gc:not(:first-child):not(:last-child:nth-child(even)) :is(.gc-h i,.pile){display:none}
+.gc-b b{display:block;font-weight:750;font-size:21px;line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}.gc:first-child .gc-b b{font-size:28px}
+.gc-b small{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;font-size:14px;font-weight:500;line-height:1.3;margin-top:5px}.gc-b{max-width:100%}.gc:first-child .gc-b,.gc:last-child:nth-child(even) .gc-b{max-width:calc(100% - 118px)}
+.gc .pile{position:absolute;right:14px;bottom:14px}.gc .demo{background:#ffffff80;color:inherit;padding:1px 7px;border-radius:7px}.gc.photo .demo{background:#0b0d1299}
+.inbox article{border-radius:var(--r)}
+.demo{font-size:13px;border-radius:7px;padding:1px 7px;background:var(--soft);color:inherit;white-space:nowrap}
+
+/* ——— la page d'un groupe ——— */
+.gtete{display:flex;align-items:center;gap:14px}.gtete>button{flex:1;display:grid;gap:5px;min-height:64px;align-content:center}.gtete small{color:var(--mute);font-size:14px;font-weight:500}.gtete .demo{color:var(--mute)}
+.gfaces{display:flex}.gfaces i{position:relative;display:block}.gfaces i+i{margin-left:-6px}.gfaces .ava,.gfaces .blob{box-shadow:0 0 0 2px var(--bg)}.gfaces .blob{border-radius:30%}
+.gfaces .on::after{content:'';position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#1F9D57;box-shadow:0 0 0 2px var(--bg)}
+.gcont{display:grid;gap:18px;align-content:start;grid-template-columns:minmax(0,1fr)}.gpage>.body{gap:14px}
+
+/* ——— créer un groupe, inviter, rejoindre ——— */
+.genres{padding-block:4px}.genres .row{min-height:64px}
+.gprev{display:grid;justify-items:center;gap:12px;padding:22px 16px;text-align:center;border-radius:var(--r);background:var(--card)}.gprev>b{font-weight:750;font-size:25px;line-height:1.1;letter-spacing:-.025em;overflow-wrap:anywhere}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,44px);gap:8px;justify-content:start}.signs button{height:44px;border-radius:14px;background:var(--soft);display:grid;place-items:center}.signs .on{background:var(--ink);color:var(--bg)}
+.ticket{display:grid;justify-items:center;gap:10px;padding:20px;border-radius:var(--r);background:var(--card)}.ticket>span{display:flex;align-items:center;gap:10px;font-size:17px}.ticket small{color:var(--mute);font-size:14px}.qr{width:min(218px,60vw);border-radius:14px;background:#fff;padding:6px}.code{font-weight:750;font-size:27px;line-height:1.1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+
+@media(max-width:374px){.g-montrer .gmain b{font-size:27px}.gmain b{font-size:19px}.geste{padding:12px}.g-reco .gsub button{padding-inline:7px}.outils{gap:2px}.moods button{font-size:13px}.nuancier .colors{grid-template-columns:repeat(6,44px)}}
+@media(min-width:760px){.gcs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.gc.gc{grid-column:auto;min-height:228px}.gc:first-child .gc-b b{font-size:21px}.gc .pile{display:none!important}.gc.gc .gc-b{max-width:none}.gpage>.body,.nuancier .colors{justify-content:stretch}.nuancier .colors,.signs{grid-template-columns:repeat(auto-fill,44px);gap:9px;justify-content:start}}
