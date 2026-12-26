@@ -73,7 +73,7 @@ There's nothing to build. Edit the files by hand or with the AI of your choice. 
 
 <img src="images/ecran-5.jpg" width="180" alt="Togevy, screen 5"> <img src="images/ecran-6.jpg" width="180" alt="Togevy, screen 6"> <img src="images/ecran-7.jpg" width="180" alt="Togevy, screen 7"> <img src="images/ecran-8.jpg" width="180" alt="Togevy, screen 8">
 
-In `images/`: the eight screenshots, the square cover, the clickable square and the banners. `thumb.png` is the link preview. The people shown are fictional.
+In `images/`: the eight screenshots, the square cover, the clickable square, the banners, square and vertical visuals for social media, and ten App Store sized posters in `images/app-store/fr` and `images/app-store/en`. Those were prepared ahead of time: Togevy is not on the App Store. `thumb.png` is the link preview. The people shown are fictional.
 
 ## Where the data lives
 

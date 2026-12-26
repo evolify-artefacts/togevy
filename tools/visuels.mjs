@@ -10,7 +10,7 @@ const AFFICHES = [
   ['2-quotidien', PECHE, 'home', L('Partage ton quotidien', 'Share your everyday'), L('Tes proches le voient, et personne d’autre', 'Your people see it, and nobody else')],
   ['3-proches', PERV, 'studio', L('Tes proches sur ton écran', 'Your people on your screen'), L('Des widgets à composer dans l’appli', 'Widgets you build inside the app')],
   ['4-exprime', CIEL, 'create', L('Exprime-toi autrement', 'Say it your own way'), L('Vingt façons de faire signe', 'Twenty ways to say hi')],
-  ['5-organise', MENTHE, 'event', L('Organisez-vous ensemble', 'Make plans together'), L('Sorties, sondages, listes', 'Plans, polls, lists')],
+  ['5-organise', MENTHE, 'event', L('Organisez\u2011vous ensemble', 'Make plans together'), L('Sorties, sondages, listes', 'Plans, polls, lists')],
   ['6-decouvertes', PECHE, 'recos', L('Partagez vos découvertes', 'Share what you love'), L('Restos, films, lieux, musique', 'Food, films, places, music')],
   ['7-cercles', MENTHE, 'groups', L('Crée tes cercles', 'Make your circles'), L('À deux, entre amis, en famille', 'Couple, friends, family')],
   ['8-souvenirs', CIEL, 'calendrier', L('Des souvenirs qui restent', 'Memories that stay'), L('Retrouve chaque journée', 'Find every day again')],

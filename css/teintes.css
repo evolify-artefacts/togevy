@@ -41,3 +41,4 @@
 .hasre .zS .fmood .bt p{padding-right:var(--rw)}.hasre .zS .fmood .bt{padding-right:0}
 .gsub button,.moods button{overflow-wrap:normal;word-break:normal}.gsub button{padding-inline:3px}
 @media(max-width:374px){.gsub button{font-size:13px;letter-spacing:-.02em}.g-dire .gsub{margin-inline:-5px;gap:5px}.moods{gap:6px 0;margin-inline:-6px}.moods button{letter-spacing:-.03em;padding-inline:0}}
+.wprev{flex:none}.wprev:has(.wL){min-height:390px}.zM .fchal{gap:4px}.zM .fchal .ft{flex:none;font-size:calc(var(--T)*.76);line-height:1.12;-webkit-line-clamp:2}.zM .fchal .lanes{gap:3px}

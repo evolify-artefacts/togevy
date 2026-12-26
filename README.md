@@ -73,7 +73,7 @@ Il n'y a rien à compiler. Tu peux modifier les fichiers à la main ou avec l'IA
 
 <img src="images/ecran-5.jpg" width="180" alt="Togevy, écran 5"> <img src="images/ecran-6.jpg" width="180" alt="Togevy, écran 6"> <img src="images/ecran-7.jpg" width="180" alt="Togevy, écran 7"> <img src="images/ecran-8.jpg" width="180" alt="Togevy, écran 8">
 
-Dans `images/` : les huit captures, la couverture carrée, le carré cliquable et les bannières. `thumb.png` est l'aperçu du lien. Les personnes montrées sont fictives.
+Dans `images/` : les huit captures, la couverture carrée, le carré cliquable, les bannières, des visuels carrés et verticaux pour les réseaux, et dix affiches au format App Store dans `images/app-store/fr` et `images/app-store/en`. Ces affiches sont préparées d'avance : Togevy n'est pas sur l'App Store. `thumb.png` est l'aperçu du lien. Les personnes montrées sont fictives.
 
 ## Où sont les données
 
