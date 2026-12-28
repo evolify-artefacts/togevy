@@ -1,8 +1,8 @@
 # Rapport d'essais
 
-26/12/2026, version 1.0.0. Essais dans un vrai Chrome sur ordinateur, à la taille d'un téléphone (390 × 844), avec `node tools/essais.mjs <scénario>`. Chaque « téléphone » a son propre rangement.
+27/12/2026, version 1.0.0. Essais dans un vrai Chrome sur ordinateur, à la taille d'un téléphone (390 × 844), avec `node tools/essais.mjs <scénario>`. Chaque « téléphone » a son propre rangement.
 
-## Rejoués sur le design actuel, le 26/12 entre 22 h 04 et 22 h 22
+## Rejoués sur le design actuel, le 27/12 entre 12 h 34 et 12 h 40
 
 | Scénario | Réussies | Ce qu'il couvre |
 | --- | --- | --- |
@@ -26,9 +26,7 @@
 | `onglets` | 9 | plusieurs onglets ouverts |
 | `trois public` | 12 | la même invitation, par les vrais relais publics gratuits |
 
-**227 vérifications réussies, aucune ratée** au dernier passage de chacune. Quatre avaient échoué avant, toutes à cause de l'essai lui-même : deux touchaient « Envoyer plus tard » au lieu d'« Envoyer », une cherchait l'ancien nom d'une humeur, une comptait deux recos alors que la démonstration en a cinq.
-
-Après la plupart de ces passages, la mise en page, les légendes et les photos de démonstration ont encore été retouchées. `creation`, `reponses`, `votes` et `injection` ont été rejoués après ces retouches.
+**227 vérifications réussies, aucune ratée**, en une seule série, sur le code du 27/12.
 
 ## Pas vérifié
 

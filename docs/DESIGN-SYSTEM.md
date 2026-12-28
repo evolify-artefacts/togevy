@@ -23,6 +23,7 @@ La règle est dans `css/teintes.css` :
 3. Le menu du « + » est le seul endroit où toutes les couleurs se croisent.
 4. Le reste est neutre, ou en encre inversée pour les grands mots et les chiffres.
 5. Une couleur choisie à la main par la personne est toujours respectée.
+6. Pour donner de la profondeur, une humeur prend une nuance plus soutenue, calculée depuis la teinte de la page. Ce n'est jamais une nouvelle couleur.
 
 Pour changer la palette, il suffit de modifier les jetons en haut de `css/app.css` et de `css/teintes.css`, puis les couleurs de `js/types.js` et de `js/art.js`.
 
@@ -31,6 +32,10 @@ Pour changer la palette, il suffit de modifier les jetons en haut de `css/app.cs
 - **La tête de page** (`.tete`) : un bloc plein, collé en haut sur téléphone, arrondi sur ordinateur. Elle garde un texte noir, même en mode sombre.
 - **La tuile** (`Face`, dans `js/face.js`) : un seul dessin pour le mur, l'aperçu, le widget et l'export. Ses tailles viennent de son cadre.
 - **Le Moment ouvert** : la tuile devient la tête du panneau. Le panneau prend la hauteur de son contenu.
+- **La scène** (`.scene`) : quand on crée, la tête du panneau porte la couleur du geste et l'aperçu est posé dedans. Créer ressemble à recevoir.
+- **La photo ouverte** : elle monte jusqu'en haut du panneau et reste sous les boutons pendant qu'on lit les réponses.
+- **Les bandes** (`Bande`, dans `js/art.js`) : une petite scène par type de groupe, pour reconnaître le sien avant de lire.
+- **La barre** : l'onglet ouvert porte la teinte de sa page.
 - **L'humeur** : elle se pose sur la photo de la personne pendant un jour et demi.
 
 ## Les formes et les mots

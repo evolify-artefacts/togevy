@@ -108,3 +108,42 @@
 /* un dessin garde ses couleurs : la légende est une étiquette, sans voile noir */
 .f-draw.f-draw.f-draw .fcap{inset:auto auto clamp(8px,4.5cqmin,16px) clamp(8px,4.5cqmin,16px);max-width:calc(100% - 2*clamp(8px,4.5cqmin,16px));padding:.45em .75em;min-height:0;border-radius:12px;color:#10131A;background:#fff}
 .mstage.sL:has(.f-draw),.mstage.sL:has(.fpic){border-radius:0 0 26px 26px;overflow:hidden}
+
+/* ——— la profondeur : une seconde nuance, tirée de la teinte de la page, jamais une nouvelle couleur ——— */
+.wall .mf.tint:has(.fmood):not(.fix),.mstage .mf.tint:has(.fmood):not(.fix){background:var(--pt);background:oklch(from var(--pt) calc(l - .055) calc(c * 1.35 + .01) h)}
+.sheet:has(.mstage>.tint:not(.fix) .fmood){--fond:oklch(from var(--pt) calc(l - .055) calc(c * 1.35 + .01) h)}
+.scene{--ptd:oklch(from var(--pt) calc(l - .11) calc(c * 1.6 + .02) h)}
+.day{font-size:25px}
+/* ——— la scène : créer ressemble à recevoir. La tête du panneau porte la couleur, l'aperçu est posé dedans ——— */
+.scene{color-scheme:light;color:var(--ink0);--limb:var(--ink0);background:var(--pt);margin:0 -18px 2px;border-radius:0 0 26px 26px;display:grid;justify-items:center}
+.sheet:has(>.body>.scene)>header{color-scheme:light;color:var(--ink0);background:var(--pt);border-radius:26px 26px 0 0}.sheet:has(>.body>.scene)>header .ib{background:#ffffff8c}.sheet:has(>.body>.scene)>header .grab{background:#10131a40}.sheet:has(>.body>.scene)>header .tico{background:#ffffff8c}
+.sheet:has(>.body>.scene)>.body{padding-top:0}
+.sheet:has(>.body>.scene)>header,.sheet:has(.mstage)>header{z-index:1}.sheet:has(>.body>.scene)>header{box-shadow:0 1px 0 var(--pt)}.sheet:has(.mstage)>header{box-shadow:0 1px 0 var(--fond)}
+.scene:has(.stage){padding:6px 18px 24px}.scene .mf.sur:not(.full){background:#fff;color:var(--ink0);--limb:var(--ink0)}.scene .mf.inv:not(.fix){background:var(--ink0);color:#fff;--limb:#fff}
+.bigstart.scene{width:calc(100% + 36px);box-shadow:none;padding:4px 18px 30px;min-height:240px}
+.gprev.scene{padding:0 18px 24px;gap:12px}.gprev.scene .bande{width:min(64%,230px)}.gprev.scene .emblem{background:#fff}
+/* le menu du « + » : cinq grandes couleurs, et des boutons blancs qui portent la leur en pastille */
+.gsub button{background:#ffffffc4;min-height:66px;gap:5px;padding-block:7px 6px;border-radius:15px}.gsub button .ico{box-sizing:border-box;width:32px;height:32px;padding:6px;border-radius:10px;background:var(--k)}
+/* un groupe pour… */
+.genres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0}.genres button{display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);padding:12px 14px 14px;--limb:var(--ink);transition:transform .2s var(--out),background .2s}.genres button:active{transform:scale(.97);background:var(--pt);--limb:var(--ink0);color:var(--ink0)}
+.genres .bande{width:100%;height:auto;margin-bottom:8px}.genres b{font-weight:720;font-size:18px;line-height:1.15;letter-spacing:-.02em}.genres small{color:var(--mute);font-size:14px;line-height:1.3;margin-top:3px}
+@media(hover:hover){.genres button:hover{background:var(--soft)}}@media(min-width:760px){.genres .bande{max-height:120px}}
+/* une photo ouverte monte jusqu'en haut, et reste sous les boutons quand on lit les réponses */
+.sheet:has(.mstage.sL>.full:not(.f-draw)){position:relative}
+.sheet:has(.mstage.sL>.full:not(.f-draw))>header{position:absolute;inset:0 0 auto;z-index:3;background:linear-gradient(#0B0D12b3,#0B0D1266 62%,transparent);color:#fff;--mute:#fff;box-shadow:none;padding-bottom:22px}
+.sheet:has(.mstage.sL>.full:not(.f-draw))>header .ib{background:#0B0D1299;color:#fff}.sheet:has(.mstage.sL>.full:not(.f-draw))>header .grab{background:#ffffff8c}
+.mstage.sL:has(>.full:not(.f-draw)){--h:min(118vw,62vh);height:var(--h);aspect-ratio:auto;max-height:none;margin-top:0;position:sticky;top:calc(92px - var(--h));z-index:2}
+.sheet:has(.mstage.sL>.full:not(.f-draw))>.body{border-radius:26px 26px 0 0}
+@media(min-width:560px){.mstage.sL:has(>.full:not(.f-draw)){--h:min(560px,58vh)}}
+.mstage.solo{aspect-ratio:2.7}
+/* la barre : un fond net, et l'onglet ouvert porte la teinte de sa page */
+.bar{background:var(--bg);backdrop-filter:none}.bar button:not(.make){gap:7px}.bar .on::before{content:'';position:absolute;top:3px;left:50%;translate:-50%;width:54px;height:31px;border-radius:16px;background:var(--pt)}.bar .on .ico{position:relative;color:var(--ink0)}.bar .dot{z-index:1}
+/* groupes, filtres, profil */
+.gc.photo .demo{background:#ffffff38}.gchip .sw2{background:none;width:20px;margin-left:7px}
+.debout{flex:none;margin:0 -6px 0 -10px}.moi2{gap:14px}
+/* bienvenue : trois vraies tuiles au-dessus de Tog et Evy */
+.art{container-type:size;position:relative}.vitrine{display:none}
+@container(min-height:400px){.vitrine{display:block;position:absolute;inset:0;--pt:#FFE3A0;--ink:#10131A;--bg:#fff}.vitrine i{position:absolute;display:block;width:var(--w);aspect-ratio:1;border-radius:20px;overflow:hidden}.vitrine .mf{width:100%;height:100%}.vitrine img{width:100%;height:100%;object-fit:cover;display:block}
+.v2{--w:38cqw;left:31cqw;bottom:72cqw;z-index:1}.v1{--w:32cqw;left:0;bottom:67cqw;rotate:-6deg}.v3{--w:32cqw;right:0;bottom:67cqw;rotate:6deg}.art .duo{position:absolute;inset:auto 0 0;width:100%;height:auto}}
+@media(prefers-reduced-motion:no-preference){.vitrine i{animation:monter .7s .35s var(--out) backwards}.vitrine .v2{animation-delay:.2s}}
+.make svg{filter:none}.cava>div{padding-block:6px}

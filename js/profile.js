@@ -2,7 +2,7 @@
 import { html, useState, useRef, cx, L, ago, getLang, saveFile, plural, VERSION, inClaude, dayKey, fmtFull, buzz } from './lib.js';
 import { S, useStore, setMe, setPrefs, setLocal, setKV, saveKV, myGroups, contacts, allMoments, latestMood, exportAll, importAll, db, forget, findMoment, emit, popup } from './store.js';
 import { NOTIFS, tName, MOODS } from './types.js';
-import { Icon, Blob, Emblem, SHAPE_KEYS, SHAPES, Word } from './art.js';
+import { Icon, Blob, Debout, Emblem, SHAPE_KEYS, SHAPES, Word } from './art.js';
 import { Btn, IconBtn, Sheet, Screen, Row, Seg, Switch, Field, Colors, Ava, Empty, open, push, back, closeAll, toast, ask, register, go, setFilter } from './ui.js';
 import { WidgetView } from './widgets.js';
 import { canSync } from './sync.js';
@@ -11,7 +11,7 @@ import { Wall } from './home.js';
 export function Profile() {
   const s = useStore(), m = s.me, all = allMoments({ archived: true }), favs = all.filter(x => s.local.fav[x.id]).length, recos = all.filter(x => x.type === 'reco').length, w = s.widgets.filter(x => x.size !== 'K').slice(0, 2), people = contacts(), now = latestMood(m.id);
   return html`<div className="page profile"><div className="tete"><header className="top"><h1 className="vh">${L('Profil', 'Profile')}</h1><span className="grow"></span><${IconBtn} n="edit" label=${L('Modifier mon profil', 'Edit my profile')} onClick=${() => push('editMe')}/><${IconBtn} n="settings" label=${L('Réglages', 'Settings')} onClick=${() => push('settings')}/></header>
-    <div className="moi2"><${Ava} a=${m.ava} id=${m.id} size=${128} name=${m.name}/><div><h2>${m.name}</h2>${m.user ? html`<small>@${m.user}</small>` : ''}${m.bio ? html`<p>${m.bio}</p>` : ''}</div></div>
+    <div className="moi2">${m.ava.img ? html`<${Ava} a=${m.ava} id=${m.id} size=${128} name=${m.name}/>` : html`<${Debout} a=${m.ava} size=${156}/>`}<div><h2>${m.name}</h2>${m.user ? html`<small>@${m.user}</small>` : ''}${m.bio ? html`<p>${m.bio}</p>` : ''}</div></div>
     <div className="cava"><b id="cava">${L('Et toi, ça va ?', 'How are you doing?')}</b><div role="group" aria-labelledby="cava">${MOODS.map(x => html`<button type="button" key=${x[0]} aria-label=${L(x[3], x[4])} className=${now && now.d.mood === x[0] ? 'on' : ''} onClick=${() => { buzz(8); open('compose', { type: 'mood', init: { mood: x[0] } }); }}><${Blob} face=${x[1]} color="#FFFFFF" shape="carre" size=${50}/><span>${L(x[3], x[4])}</span></button>`)}</div></div></div>
     <section className="mw"><div className="sh"><h2>${L('Tes widgets', 'Your widgets')}</h2><button type="button" className="lnk" onClick=${() => push('studio')}>${w.length ? L('Tout voir', 'See all') : L('Créer', 'Create')}</button></div>${w.length ? html`<button type="button" className="mws" aria-label=${L('Ouvrir tes widgets', 'Open your widgets')} onClick=${() => push('studio')}>${w.map(x => html`<${WidgetView} key=${x.id} w=${{ ...x, size: 'S' }} still/>`)}</button>` : html`<p className="meta">${L('Garde quelqu’un sous les yeux : sa dernière photo, son humeur, votre prochain rendez-vous.', 'Keep someone in sight: their latest photo, their mood, your next plan.')}</p>`}</section>
     <div className="rows"><${Row} icon="reco" title=${L('Vos recos', 'Your tips')} right=${html`<span className="nb">${recos}</span><${Icon} n="next" s=${18}/>`} onClick=${() => push('recos')}/><${Row} icon="heart" title=${L('Tes favoris', 'Your favourites')} right=${html`<span className="nb">${favs}</span><${Icon} n="next" s=${18}/>`} onClick=${() => push('favs')}/></div>
