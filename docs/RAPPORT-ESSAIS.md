@@ -1,13 +1,13 @@
 # Rapport d'essais
 
-27/12/2026, version 1.0.0. Essais dans un vrai Chrome sur ordinateur, à la taille d'un téléphone (390 × 844), avec `node tools/essais.mjs <scénario>`. Chaque « téléphone » a son propre rangement.
+28/12/2026, version 1.0.0. Essais dans un vrai Chrome sur ordinateur, à la taille d'un téléphone (390 × 844), avec `node tools/essais.mjs <scénario>`. Chaque « téléphone » a son propre rangement.
 
-## Rejoués sur le design actuel, le 27/12 entre 12 h 34 et 12 h 40
+## Rejoués sur le design actuel, le 28/12 entre 19 h 28 et 19 h 32
 
 | Scénario | Réussies | Ce qu'il couvre |
 | --- | --- | --- |
 | `creation` | 38 | les vingt types, deux groupes, modifier, épingler, supprimer, brouillon, rechargement |
-| `reponses` | 24 | votes, sorties, listes, objectifs, réactions, recherche, démonstration |
+| `reponses` | 25 | votes, sorties, listes, objectifs, réactions, recherche, démonstration, photo repliée |
 | `widgets` | 8 | composer, garder, supprimer, anglais, thème sombre |
 | `sauvegarde` | 3 | sauvegarde et reprise |
 | `injection` | 7 | HTML dans les noms, notes et liens, textes très longs |
@@ -26,7 +26,9 @@
 | `onglets` | 9 | plusieurs onglets ouverts |
 | `trois public` | 12 | la même invitation, par les vrais relais publics gratuits |
 
-**227 vérifications réussies, aucune ratée**, en une seule série, sur le code du 27/12.
+**228 vérifications réussies, aucune ratée**, en une seule série, sur le code du 28/12.
+
+Regardé aussi en images, sans essai automatique : 320 × 568, 375 × 667 et 1280 × 800, et une partie des écrans en sombre.
 
 ## Pas vérifié
 

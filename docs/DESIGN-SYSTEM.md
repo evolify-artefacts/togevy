@@ -33,7 +33,7 @@ Pour changer la palette, il suffit de modifier les jetons en haut de `css/app.cs
 - **La tuile** (`Face`, dans `js/face.js`) : un seul dessin pour le mur, l'aperçu, le widget et l'export. Ses tailles viennent de son cadre.
 - **Le Moment ouvert** : la tuile devient la tête du panneau. Le panneau prend la hauteur de son contenu.
 - **La scène** (`.scene`) : quand on crée, la tête du panneau porte la couleur du geste et l'aperçu est posé dedans. Créer ressemble à recevoir.
-- **La photo ouverte** : elle monte jusqu'en haut du panneau et reste sous les boutons pendant qu'on lit les réponses.
+- **La photo ouverte** : elle monte jusqu'en haut du panneau et reste sous les boutons pendant qu'on lit les réponses. Une fois repliée, elle s'assombrit et sa légende s'efface, pour que le nom reste lisible.
 - **Les bandes** (`Bande`, dans `js/art.js`) : une petite scène par type de groupe, pour reconnaître le sien avant de lire.
 - **La barre** : l'onglet ouvert porte la teinte de sa page.
 - **L'humeur** : elle se pose sur la photo de la personne pendant un jour et demi.

@@ -135,6 +135,8 @@
 .mstage.sL:has(>.full:not(.f-draw)){--h:min(118vw,62vh);height:var(--h);aspect-ratio:auto;max-height:none;margin-top:0;position:sticky;top:calc(92px - var(--h));z-index:2}
 .sheet:has(.mstage.sL>.full:not(.f-draw))>.body{border-radius:26px 26px 0 0}
 @media(min-width:560px){.mstage.sL:has(>.full:not(.f-draw)){--h:min(560px,58vh)}}
+.mstage.sL>.full:not(.f-draw) .fcap{transition:opacity .18s}.mstage.sL[data-plie]>.full:not(.f-draw) .fcap{opacity:0}
+.mstage.sL:has(>.full:not(.f-draw))::after{content:'';position:absolute;inset:0;background:#0B0D12;opacity:0;pointer-events:none;transition:opacity .18s}.mstage.sL[data-plie]:has(>.full:not(.f-draw))::after{opacity:.93}
 .mstage.solo{aspect-ratio:2.7}
 /* la barre : un fond net, et l'onglet ouvert porte la teinte de sa page */
 .bar{background:var(--bg);backdrop-filter:none}.bar button:not(.make){gap:7px}.bar .on::before{content:'';position:absolute;top:3px;left:50%;translate:-50%;width:54px;height:31px;border-radius:16px;background:var(--pt)}.bar .on .ico{position:relative;color:var(--ink0)}.bar .dot{z-index:1}
@@ -142,7 +144,7 @@
 .gc.photo .demo{background:#ffffff38}.gchip .sw2{background:none;width:20px;margin-left:7px}
 .debout{flex:none;margin:0 -6px 0 -10px}.moi2{gap:14px}
 /* bienvenue : trois vraies tuiles au-dessus de Tog et Evy */
-.art{container-type:size;position:relative}.vitrine{display:none}
+.art{container-type:size;position:relative}.art .duo{height:100cqh}.vitrine{display:none}
 @container(min-height:400px){.vitrine{display:block;position:absolute;inset:0;--pt:#FFE3A0;--ink:#10131A;--bg:#fff}.vitrine i{position:absolute;display:block;width:var(--w);aspect-ratio:1;border-radius:20px;overflow:hidden}.vitrine .mf{width:100%;height:100%}.vitrine img{width:100%;height:100%;object-fit:cover;display:block}
 .v2{--w:38cqw;left:31cqw;bottom:72cqw;z-index:1}.v1{--w:32cqw;left:0;bottom:67cqw;rotate:-6deg}.v3{--w:32cqw;right:0;bottom:67cqw;rotate:6deg}.art .duo{position:absolute;inset:auto 0 0;width:100%;height:auto}}
 @media(prefers-reduced-motion:no-preference){.vitrine i{animation:monter .7s .35s var(--out) backwards}.vitrine .v2{animation-delay:.2s}}
